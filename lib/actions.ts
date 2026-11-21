@@ -27,12 +27,11 @@ export async function putActivity(username: string, date: string, activity: stri
 }
 
 
-export async function putActivityId(id: number, username: string, date: string, activity: string, startTime: string, endTime: string, description: string, crew: string) {
+export async function putActivityId(id: number, date: string, activity: string, startTime: string, endTime: string, description: string, crew: string) {
     const sql = neon(process.env.DATABASE_URL as string);
     await sql`
         UPDATE activities
         SET
-            username = ${username},
             squareoncalendar = ${date},
             activity = ${activity},
             starttime = ${startTime + ":00"},
@@ -61,5 +60,13 @@ export async function search(query: string) {
         SELECT * 
         FROM activities 
         WHERE username ILIKE ${query + "%"}
+    `;
+}
+
+export async function killActivity(id: number) {
+    const sql = neon(process.env.DATABASE_URL as string);
+    return await sql`
+        DELETE FROM activities
+        WHERE id = ${id}
     `;
 }

@@ -1,8 +1,8 @@
 import { User } from "@auth0/nextjs-auth0/types"
-import { ReactNode, RefObject, useRef } from "react"
+import { Dispatch, ReactNode, RefObject, SetStateAction, useRef } from "react"
 import ActivityDisplay from "./ActivityDisplay";
 
-export default function UserDisplay({email, rows}: {email: string, rows: any[]}) {
+export default function UserDisplay({email, rows, refresh}: {email: string, rows: any[], refresh: Dispatch<SetStateAction<{}>>}) {
     let hours = 0
     let minutes = 0
 
@@ -18,7 +18,7 @@ export default function UserDisplay({email, rows}: {email: string, rows: any[]})
 
         return (
             <div key={j}>
-                <ActivityDisplay date={x.squareoncalendar.toLocaleString("sv-SE").substring(0, 10)} activity={x.activity} crew={x.crew} hour={endhour - starthour} minute={endminute - startminute} id={x.id} />
+                <ActivityDisplay date={x.squareoncalendar.toLocaleString("sv-SE").substring(0, 10)} activity={x.activity} crew={x.crew} hour={endhour - starthour} minute={endminute - startminute} id={x.id} refresh={refresh} />
             </div>
         );
     })
@@ -38,5 +38,6 @@ export default function UserDisplay({email, rows}: {email: string, rows: any[]})
                 </div>
             </summary>
             {children}
+            <a className="add-new-activity" href={`/new-activity?username=${email}`}>Add new activity</a>
         </details>)
 }

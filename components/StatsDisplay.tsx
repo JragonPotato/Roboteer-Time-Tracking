@@ -8,6 +8,7 @@ export default function StatsDisplay() {
 
     const [results, setResults] = useState<any>({});
     const [query, setQuery] = useState("");
+    const [refresh, setRefresh] = useState<{}>();
 
     useEffect(() => {
         search(query).then(x => {
@@ -23,7 +24,7 @@ export default function StatsDisplay() {
                 setResults(out);
             }
         );
-    }, [query])
+    }, [query, refresh])
 
     return (
         <div>
@@ -36,7 +37,7 @@ export default function StatsDisplay() {
                     </svg>
                 </div>
                 <div className="user-holder">
-                    {Array.from(Object.entries(results).map(([k, v], i) => <UserDisplay key={i} email={k} rows={v as any[]} />))}
+                    {Array.from(Object.entries(results).map(([k, v], i) => <UserDisplay key={i} email={k} rows={v as any[]} refresh={setRefresh} />))}
                 </div>
             </div>
         </div>

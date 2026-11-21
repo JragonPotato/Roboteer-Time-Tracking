@@ -34,7 +34,6 @@ export default function Page({params}: {params: Promise<{id: number}>}) {
     
                 putActivityId(
                     id,
-                    user.email,
                     formData.get('date') as string,
                     formData.get('project_name') as string,
                     formData.get('start_time') as string,
